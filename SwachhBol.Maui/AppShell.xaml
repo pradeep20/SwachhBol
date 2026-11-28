@@ -1,0 +1,11 @@
+<Shell
+    x:Class="SwachhBol.Maui.AppShell"
+    xmlns:local="clr-namespace:SwachhBol.Maui"
+    Title="SwachhBol.Maui">
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+</Shell>

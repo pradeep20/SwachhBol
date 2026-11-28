@@ -1,0 +1,36 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: swachhbol-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${SA_PASSWORD}" #:-SwachhBol@2026Strong!}"
+    ports:
+      - "1433:1433"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P $${MSSQL_SA_PASSWORD} -C -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    volumes:
+      - sqldata:/var/opt/mssql
+
+  api:
+    build:
+      context: ./SwachhBol.Api
+      dockerfile: Dockerfile
+    container_name: swachhbol-api
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ASPNETCORE_URLS: "http://+:8080"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=SwachhBolDB;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True;"
+      OpenAI__ApiKey: "${OPENAI_API_KEY}"
+    ports:
+      - "8080:8080"
+
+volumes:
+  sqldata:

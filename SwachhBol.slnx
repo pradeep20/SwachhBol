@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="SwachhBol.Api/SwachhBol.Api.csproj" />
+  <Project Path="SwachhBol.Maui/SwachhBol.Maui.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

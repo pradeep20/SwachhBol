@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SwachhBol.Maui.MainPage"
+             Title="SwachhBol — Voice Civic Services"
+             BackgroundColor="#F8FAFC">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="18" MaximumWidthRequest="700">
+
+            <Frame BackgroundColor="White" CornerRadius="16" HasShadow="True" Padding="24">
+                <VerticalStackLayout Spacing="14" HorizontalOptions="Center">
+                    <Label Text="🎙️ SwachhBol"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"
+                           TextColor="#0F172A" />
+                    <Label Text="No forms. Tap the mic and speak in English, Hindi, or Marathi."
+                           FontSize="15"
+                           HorizontalTextAlignment="Center"
+                           TextColor="#64748B" />
+
+                    <Button x:Name="RecordButton"
+                            Text="Tap to Speak Issue"
+                            Clicked="OnRecordClicked"
+                            BackgroundColor="#2563EB"
+                            TextColor="White"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            CornerRadius="30"
+                            HeightRequest="58"
+                            Padding="32,0" />
+
+                    <!-- Optional Wispr Flow Desktop Dictation Entry -->
+                    <Entry x:Name="WisprEntry"
+                           Placeholder="Or dictate via Wispr Flow hotkey &amp; press Enter..."
+                           Completed="OnWisprCompleted"
+                           BackgroundColor="#F1F5F9"
+                           TextColor="#0F172A"
+                           HorizontalOptions="Fill" />
+
+                    <Label x:Name="StatusLabel"
+                           Text=""
+                           FontSize="14"
+                           TextColor="#2563EB"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame x:Name="ConfirmationFrame"
+                   IsVisible="False"
+                   BackgroundColor="#F0FDF4"
+                   BorderColor="#16A34A"
+                   CornerRadius="12"
+                   Padding="16">
+                <Label x:Name="ConfirmationLabel" TextColor="#14532D" FontSize="15" />
+            </Frame>
+
+            <Label Text="Recent SQL Server Tickets"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="#0F172A" />
+
+            <CollectionView x:Name="TicketsCollection">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="0,0,0,10" Padding="14" CornerRadius="10" BackgroundColor="White" BorderColor="#E2E8F0">
+                            <VerticalStackLayout Spacing="4">
+                                <Label TextColor="#0F172A" FontAttributes="Bold" FontSize="15">
+                                    <Label.Text>
+                                        <MultiBinding StringFormat="#{0} [{1}] — {2}">
+                                            <Binding Path="TicketId" />
+                                            <Binding Path="Category" />
+                                            <Binding Path="Location" />
+                                        </MultiBinding>
+                                    </Label.Text>
+                                </Label>
+                                <Label Text="{Binding Description}" TextColor="#334155" FontSize="14" />
+                                <Label Text="{Binding Urgency, StringFormat='Urgency: {0}'}" TextColor="#DC2626" FontSize="12" FontAttributes="Bold" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
